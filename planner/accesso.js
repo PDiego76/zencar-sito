@@ -852,7 +852,6 @@ const Accesso = (() => {
   // nome in bozza (2026-11-06): undefined = non cambiato
   const nomeNuovo = () => { const p = personaScelta(); if (!p || P.nome == null) return undefined; const t = P.nome.trim().replace(/\s+/g, ' '); return t === (p.nome || '') ? undefined : t; };
   const daSalvare = () => modifiche().length + (nomeNuovo() === undefined ? 0 : 1);
-  const chiE = p => p.nome ? p.nome + ' (' + p.email + ')' : p.email;
   // modifiche non salvate: una sola domanda, che dice chiaramente cosa succede con «OK»
   async function lasciaBozza() {
     const n = daSalvare(); if (!n) return true;

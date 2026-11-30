@@ -14,26 +14,17 @@
 #landing .modulo input:focus { border-color: var(--tape-chiaro); outline: none; box-shadow: 0 0 0 1px var(--tape-chiaro); }
 #landing .modulo .btn { height: 40px; justify-content: center; }
 /* finestra Utenti (impaginata il 2026-11-05): elenco delle persone, poi «Aggiungi una persona», poi i ruoli a richiesta */
-#dlgPersone .u-sez { display: grid; gap: 10px; }
-#dlgPersone .u-sez h4 { margin: 0; display: flex; align-items: center; gap: 8px; font: 700 14px var(--f, system-ui); color: var(--ink); }
 #dlgPersone .u-tu { padding: 1px 7px; border-radius: 9px; background: var(--grid); color: var(--muted); font: 600 12px/16px var(--f, system-ui); }
 #dlgPersone .u-stato { padding: 1px 8px; border-radius: 9px; border: 1px solid; font: 600 12px/16px var(--f, system-ui); white-space: nowrap; }
 #dlgPersone .u-stato.attivo { background: var(--ok-soft); border-color: var(--ok-line); color: var(--ok); }
 #dlgPersone .u-stato.attesa { background: color-mix(in srgb, var(--warn) 9%, #fff); border-color: color-mix(in srgb, var(--warn) 35%, #fff); color: var(--warn); }
 #dlgPersone .invita { padding: 16px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); }
-#dlgPersone .u-campi { display: grid; grid-template-columns: minmax(0, 1fr) 170px auto; gap: 10px; align-items: end; }
-#dlgPersone .u-campi label { display: grid; gap: 4px; font: 500 13px var(--f, system-ui); color: var(--ink); }
-#dlgPersone .u-campi input, #dlgPersone .u-campi select { width: 100%; height: 38px; box-sizing: border-box; border: 1px solid var(--line); border-radius: 6px; padding: 0 10px; background: var(--surface); color: var(--ink); font: 400 14px var(--f, system-ui); }
-#dlgPersone .u-campi input::placeholder { color: var(--muted); }
-#dlgPersone .u-campi input:focus, #dlgPersone .u-campi select:focus { border-color: var(--tape-chiaro); outline: none; box-shadow: 0 0 0 1px var(--tape-chiaro); }
-#dlgPersone .u-campi .btn { height: 38px; padding: 0 18px; justify-content: center; }
 #dlgPersone .u-spiega { margin: 0; font-size: 13px; color: var(--ink); line-height: 1.45; }
 #dlgPersone .u-ruoli summary { min-height: 32px; display: inline-flex; align-items: center; cursor: pointer; font: 600 13px var(--f, system-ui); color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 #dlgPersone .u-ruoli dl { margin: 6px 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; font-size: 13px; line-height: 1.45; }
 #dlgPersone .u-ruoli dt { font-weight: 700; color: var(--ink); }
 #dlgPersone .u-ruoli dd { margin: 0; color: var(--muted); }
 @media (max-width: 560px) {
-  #dlgPersone .u-campi { grid-template-columns: 1fr; }
   #dlgPersone .u-ruoli dl { grid-template-columns: 1fr; gap: 2px; }
   #dlgPersone .u-ruoli dd { margin-bottom: 6px; }
 }
@@ -53,9 +44,6 @@ body.attesa { cursor: progress; }
 
 /* Gestore (2026-11-02): mappa di calore delle carrozzerie, gruppi con il totale e i suggerimenti; la pagina la prepara
    il server (funzione gestore). I livelli si distinguono anche per chiarezza, non solo per tinta. */
-#landing .lbtn { display: inline-flex; gap: 8px; }
-#landing .gestore-btn { height: 32px; padding: 0 14px; border-radius: 6px; border: 1px solid var(--navy); background: var(--navy); color: #fff; font: 600 13px var(--f, system-ui); cursor: pointer; }
-#landing .gestore-btn:hover { background: color-mix(in srgb, var(--navy) 86%, #fff); }
 #landing .lcard.gestore { width: min(1880px, 100%); --gs-l0: #e4ebf2; --gs-l1: #a9c9ea; --gs-l2: #f0b35a; --gs-l3: #9f2a2a; }
 #landing .gestore[aria-busy="true"] .gs-gruppo { opacity: .55; transition: opacity .15s; }
 #landing .gs-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: stretch; }
@@ -315,11 +303,9 @@ body.attesa { cursor: progress; }
   #dlgPersone .p-due { grid-template-columns: 1fr; grid-template-rows: 220px 1fr; height: calc(90vh - 120px); }
   #dlgPersone .p-elenco { border-right: 0; border-bottom: 1px solid var(--grid); }
   #dlgPersone .p-riga select { width: 140px; }
-  #dlgPersone .u-campi { grid-template-columns: 1fr; }
 }
 /* strumenti del gruppo di sedi sopra le schede (2026-11-05): stessa misura, bordo blu notte, icona */
 #landing .lbar .ltit { margin: 0; font: 700 16px var(--f, system-ui); color: var(--ink); }
-#landing .lbar .lbtn { display: flex; flex-wrap: wrap; gap: 8px; }
 #landing .lstr { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 156px; height: 38px; padding: 0 16px; border: 1px solid var(--navy); border-radius: 6px; background: var(--surface); color: var(--navy); font: 600 13px var(--f, system-ui); cursor: pointer; }
 #landing .lstr:hover { background: color-mix(in srgb, var(--navy) 7%, var(--surface)); }
 #landing .lstr:focus-visible { outline: 3px solid var(--tape-chiaro); outline-offset: 2px; }
@@ -409,8 +395,7 @@ body.con-planner .conto-btn { padding: 0 3px; }
 /* simulazione dei ruoli (2026-11-06): icona con l'anello ambra; un clic riporta all'amministratore */
 .conto-btn.simula { border: 2px solid #E9B90C; background: #FFF6DA; }
 .conto-btn.simula .conto-ini { background: #8A5A00; }
-.conto-torna { font-size: 12px; font-weight: 700; color: #8A5A00; white-space: nowrap; }
-body.con-planner .conto-btn.simula .conto-torna, body.con-planner .conto-btn.simula .conto-ruolo { display: none; }
+body.con-planner .conto-btn.simula .conto-ruolo { display: none; }
 #menuConto .mc-sez { display: grid; gap: 2px; padding: 8px 6px; border-top: 1px solid var(--line); }
 #menuConto .mc-tit { font: 700 12px var(--f, system-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 2px 10px 4px; }
 #menuConto .mc-ruolo { padding-left: 14px; min-height: 36px; }
