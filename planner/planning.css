@@ -1610,3 +1610,168 @@ input[type=checkbox]:not(.sw):hover{border-color:var(--ink)}
 .calv-c .job .jt b{font-size:max(11px,min(1em,calc((100cqi - 40px) / 4.6)))}
 .week.calv-c .job.line{grid-template-columns:12px max-content minmax(0,1fr) auto;gap:6px;padding:0 7px}
 .week.calv-c .job.line > b{font-size:max(11px,min(12.5px,calc((100cqi - 80px) / 4.6)))}
+/* prova «break-ui» del 2026-12-01: dati estremi in calendario e bacheca */
+/* riga compatta in flex: la targa resta intera, il nome della fase cede, grandine e ore restano sulla riga */
+.week .job.line,.week.calv-c .job.line{display:flex;flex-wrap:nowrap;align-items:center}
+.week .job.line > .ld{flex:0 0 8px}.week .job.line > b{flex:0 0 auto}
+.week .job.line > .gr{position:static;flex:0 0 auto;margin:0 0 0 -3px}
+.week .job.line > .lp{flex:1 1 auto;min-width:0}.week .job.line > .h{flex:0 0 auto;margin-left:auto;white-space:nowrap}
+.week .job.line:has(.gr)>.h,.week .job.line:has(.gr)>span:last-child{top:0}
+/* testata del giorno: numero operai su una riga, «i» accanto alle ore, ingressi e consegne abbreviati se la colonna è stretta */
+.week .day .dsum{container-type:inline-size}
+.week .day .dsum .dtop{flex-wrap:nowrap}.week .day .dsum .dtop .dn{min-width:0}.week .day .dsum .dtop .tot{white-space:nowrap}
+.week .day .dsum .dops button{flex:none;white-space:nowrap}
+.week .day .dsum .dops .flowx{overflow:visible;flex:none}
+.flowx .fl-c{display:none}
+@container (max-width:260px){.flowx .fl-l{display:none}.flowx .fl-c{display:inline}}
+.week > .day{min-width:0}
+@container (max-width:210px){.week .day .dsum .dtop,.week .day .dsum .dops{flex-wrap:wrap}}
+/* «Prima disponibilità per fase»: in colonna stretta diventa «Prima disponibilità», così la «i» resta nella colonna */
+.week .day .davail{container-type:inline-size}.pd-l{white-space:pre}
+@container (max-width:250px){.pd-l{display:none}}
+/* nome della carrozzeria accorciato, intero nel suggerimento */
+.sedechip{min-width:0}.sedechip .sn{border:0;padding:0;color:inherit;font:inherit;max-width:clamp(120px,calc(26vw - 140px),440px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ================= Tema scuro (2026-12-01, chiesto dal titolare) =================
+   Si sceglie in Impostazioni → Aspetto (chiaro, scuro, da sistema); client/tema.js mette data-tema sull’html.
+   Il tabellone dell’officina (body.vista-tabellone) resta com’è: per questo i colori stanno sul body e non su :root. */
+html[data-tema="scuro"] body:not(.vista-tabellone){color-scheme:dark;
+  --bg:#0e1824;--surface:#16222f;--surface-2:#1c2a3a;--evidenza:#263a50;--evidenza-bordo:#3d556e;
+  --ok-soft:#12302a;--warn-soft:#33270f;--bad-soft:#3b1d20;--neu-soft:#1e2b3a;
+  --ink:#e4ebf2;--muted:#9aabbd;--line:#2c3d50;--hair:#2c3d50;--grid:#223244;--grid-strong:#4a6178;--navy:#243b55;
+  --tape-chiaro:#D9690B;--tape-testo:#F0974A;--tape-soft:#3a2615;--tape-line:#7d4c22;--day-line:#3a4c60;
+  --standby:#2c3540;--standby-ink:#c2cbd4;--standby-line:#4a5765;
+  --ok:#4fc08a;--warn:#e3a640;--bad:#f07a7a;--dry:#8d8880;
+  --c-sr:#3aa978;--c-lat:#a27ad6;--c-pv:#d4962a;--c-luc:#d65ea6;--c-mec:#8193a6;
+  --ok-line:#2f6b4f;--gs-meno:#ff9a9a;--chat-fondo:#1a2735;--chat-mio:#1f3a57;--chat-letto:#7db7f0}
+
+/* ===== GENERATO da tools/tema-scuro.mjs: non modificare a mano ===== */
+html[data-tema="scuro"] body:not(.vista-tabellone) .tabs .cnt{color:#fff}
+html[data-tema="scuro"] body:not(.vista-tabellone) .flow b{color:#fff}
+html[data-tema="scuro"] body:not(.vista-tabellone) .tabs button:hover{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .tabs button[aria-selected="true"] .cnt{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .tabs button[aria-selected="true"] .cnt{color:var(--tape-testo)}
+html[data-tema="scuro"] body:not(.vista-tabellone) select{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) input[type=text]{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) input[type=number]{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) input[type=date]{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) input[type=time]{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .qbox:focus{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .note.bad{color:#e9a49b}
+html[data-tema="scuro"] body:not(.vista-tabellone) .tag{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .dops button{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .job.pin{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .plate{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .status{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .ph{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .ph.done{background:color-mix(in srgb,var(--c) 14%,var(--surface))}
+html[data-tema="scuro"] body:not(.vista-tabellone) .lt{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .mday .mx{color:var(--tape-testo)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .days label{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .pop{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .job.ess{border:1px dashed #2f4d69}
+html[data-tema="scuro"] body:not(.vista-tabellone) .pstack{background:#3b3b33}
+html[data-tema="scuro"] body:not(.vista-tabellone) .ptrack{background:#3b3b33}
+html[data-tema="scuro"] body:not(.vista-tabellone) .lstack{background:#3b3b33}
+html[data-tema="scuro"] body:not(.vista-tabellone) .fopt{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .tbopt{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .car .btn:not(.pri):not(.tape){background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .pcard .btn:not(.pri):not(.tape){background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .panel .btn:not(.pri):not(.tape){background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .sbbar .btn:not(.pri):not(.tape){background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .empty .btn:not(.pri):not(.tape){background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .note .btn:not(.pri):not(.tape){background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .panel .mday:not(.off){background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) dialog{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .rcsel button{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .note.warnn{background:#594b1a}
+html[data-tema="scuro"] body:not(.vista-tabellone) .note.warnn{color:#efdda7}
+html[data-tema="scuro"] body:not(.vista-tabellone) .board .btn:not(.pri):not(.tape){background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) input[type=checkbox]{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) input[type=checkbox]:checked::before{border-color:#333333}
+html[data-tema="scuro"] body:not(.vista-tabellone) .sb{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .vtab tbody tr{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .rdet{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .bready .x:hover{background:#601c2f}
+html[data-tema="scuro"] body:not(.vista-tabellone) .bready .x:hover{color:#ec96a5}
+html[data-tema="scuro"] body:not(.vista-tabellone) .bklist{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .bready{background:#224e35}
+html[data-tema="scuro"] body:not(.vista-tabellone) .bready{border-color:#34684d}
+html[data-tema="scuro"] body:not(.vista-tabellone) .bready{color:#aae9cb}
+html[data-tema="scuro"] body:not(.vista-tabellone) .bready strong{color:#aae9cb}
+html[data-tema="scuro"] body:not(.vista-tabellone) .bready .x{color:#aae9cb}
+html[data-tema="scuro"] body:not(.vista-tabellone) .note.bad{background:#4f2017}
+html[data-tema="scuro"] body:not(.vista-tabellone) .job.sb:hover{background:#343b42}
+html[data-tema="scuro"] body:not(.vista-tabellone) #pop.sb .plate{background:#292f35}
+html[data-tema="scuro"] body:not(.vista-tabellone) #pop.sb .plate b{background:#292f35}
+html[data-tema="scuro"] body:not(.vista-tabellone) .overview .intro{color:#eed1b5}
+html[data-tema="scuro"] body:not(.vista-tabellone) .overview .intro small{color:#f0cdac}
+html[data-tema="scuro"] body:not(.vista-tabellone) .vtab .sarr button{color:#a9b2bc}
+html[data-tema="scuro"] body:not(.vista-tabellone) .vtab .sarr button.act{color:var(--tape-testo)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .job.ess{border-color:#524d43!important}
+html[data-tema="scuro"] body:not(.vista-tabellone) .job.ess{background:repeating-linear-gradient(135deg,#332e22 0 6px,var(--surface) 6px 12px)!important}
+html[data-tema="scuro"] body:not(.vista-tabellone) .week .job.ess{border-color:#524d43!important}
+html[data-tema="scuro"] body:not(.vista-tabellone) .week .job.ess{background:repeating-linear-gradient(135deg,#332e22 0 6px,var(--surface) 6px 12px)!important}
+html[data-tema="scuro"] body:not(.vista-tabellone) .week .job.line.ess{border-color:#524d43!important}
+html[data-tema="scuro"] body:not(.vista-tabellone) .week .job.line.ess{background:repeating-linear-gradient(135deg,#332e22 0 6px,var(--surface) 6px 12px)!important}
+html[data-tema="scuro"] body:not(.vista-tabellone) .eurbtn{color:var(--tape-testo)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .cv-req{color:var(--tape-testo)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .cv-sw input::after{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .gr{color:#9dc0e5}
+html[data-tema="scuro"] body:not(.vista-tabellone) .grtag{background:#193355}
+html[data-tema="scuro"] body:not(.vista-tabellone) .grtag{color:#9dc0e5}
+html[data-tema="scuro"] body:not(.vista-tabellone) .tag.g{background:#202c37}
+html[data-tema="scuro"] body:not(.vista-tabellone) .tag.w{background:#573f19}
+html[data-tema="scuro"] body:not(.vista-tabellone) .tag.w{color:#eed39f}
+html[data-tema="scuro"] body:not(.vista-tabellone) .xtab tr.dup td{background:#513c18}
+html[data-tema="scuro"] body:not(.vista-tabellone) #undoToast .ub{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) #undoToast .ub{color:var(--ink)}
+html[data-tema="scuro"] body:not(.vista-tabellone) #undoToast .ub:hover{background:#59371a}
+html[data-tema="scuro"] body:not(.vista-tabellone) #undoToast .ux:hover{background:rgba(33,33,33,0.12)}
+html[data-tema="scuro"] body:not(.vista-tabellone) ::selection{background:#66401e}
+html[data-tema="scuro"] body:not(.vista-tabellone) .sbbar .job{background:var(--surface)!important}
+html[data-tema="scuro"] body:not(.vista-tabellone) .sbbar .job{border:1px solid #374757!important}
+html[data-tema="scuro"] body:not(.vista-tabellone) .week .day.today .djn{color:#edc099}
+html[data-tema="scuro"] body:not(.vista-tabellone) .week .day.today .dwk{color:var(--tape-testo)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .week .day.today .dwk small{color:var(--tape-testo)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .ptag{color:#edc099}
+html[data-tema="scuro"] body:not(.vista-tabellone) .ritmot{background:#4f1b17}
+html[data-tema="scuro"] body:not(.vista-tabellone) .sbbar.est .job.rientro span:not(.ld){color:#edc099}
+html[data-tema="scuro"] body:not(.vista-tabellone) .vtab .thb:hover{background:rgba(33,33,33,0.1)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .vtab th.on .sarr1{color:var(--tape-testo)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .vtab .thb:focus-visible{outline:2px solid #333333}
+html[data-tema="scuro"] body:not(.vista-tabellone) input[type=checkbox].sw::before{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .solaconsulta{color:var(--ink)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .dops .mecsug{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .docp b{color:var(--tape-testo)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .solaconsulta.simula{background:#574819}
+html[data-tema="scuro"] body:not(.vista-tabellone) .solaconsulta.simula{color:#eed39f}
+html[data-tema="scuro"] body:not(.vista-tabellone) .week .day .festa-ap{color:var(--tape-testo)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .week .day .festa-ap button{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .week .day .festa-ap button{color:var(--tape-testo)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .lday.off.festa span{color:var(--tape-testo)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .mday.off.festa span{color:var(--tape-testo)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .plgr{background:#594b1a}
+html[data-tema="scuro"] body:not(.vista-tabellone) .plgr{color:#efdda7}
+html[data-tema="scuro"] body:not(.vista-tabellone) .plgr .gr{color:#9dc0e5}
+html[data-tema="scuro"] body:not(.vista-tabellone) .pwhead .btn{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .pwhead select{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .vth .btn{color:var(--ink)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .vtr{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .vtab tbody tr.ferma{background:repeating-linear-gradient(135deg,#293036 0 7px,#31383d 7px 14px)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .vtab tbody tr.ferma:hover{background:repeating-linear-gradient(135deg,#293036 0 7px,#31383d 7px 14px)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .vtb.ferma{background:repeating-linear-gradient(135deg,#293036 0 7px,#31383d 7px 14px)}
+/* ===== FINE GENERATO ===== */
+/* tema scuro: correzioni a mano, dopo il blocco generato */
+html[data-tema="scuro"] body:not(.vista-tabellone) .alerts,html[data-tema="scuro"] body:not(.vista-tabellone) .dg-n,html[data-tema="scuro"] body:not(.vista-tabellone) .vtc.late,html[data-tema="scuro"] body:not(.vista-tabellone) .vgrt .al{background:#c23a3a}
+html[data-tema="scuro"] body:not(.vista-tabellone) .cap em.flex{filter:brightness(1.2)}
+/* manuale d’uso: fondi e scritte scuri come in documentazione/manuale/stile.css; arancione e colori dei reparti restano
+   quelli del tema chiaro, perché portano scritte bianche */
+html[data-tema="scuro"] body:not(.vista-tabellone) .manuale{--bg:#0f1722;--carta:#172231;--ink:#e6ecf3;--ink2:#a9b6c6;--linea:#2c3b4f;--navy:#22395a;--navy-ink:#fff;--tape-fondo:#3a2614;--ok:#5cc98d;--ok-fondo:#15301f;--warn:#f2c04d;--warn-fondo:#33290f;--bad:#ff8a80;--bad-fondo:#3a1715}
+/* logo ZenCar: la scritta è quasi nera, sul fondo scuro diventa chiara */
+html[data-tema="scuro"] body:not(.vista-tabellone) svg [fill="#0B0D12"]{fill:var(--ink)}html[data-tema="scuro"] body:not(.vista-tabellone) svg [stroke="#0B0D12"]{stroke:var(--ink)}
+/* accesso: i campi non hanno un fondo proprio */
+html[data-tema="scuro"] body:not(.vista-tabellone) #landing .modulo input{background:var(--surface-2);color:var(--ink)}
+/* Gestore: mappa di calore con le stesse soglie, toni scuri leggibili con le scritte chiare */
+html[data-tema="scuro"] body:not(.vista-tabellone) #landing .lcard.gestore{--gs-l0:#223244;--gs-l1:#2b5078;--gs-l2:#8a5a12;--gs-l3:#9f2a2a}
+html[data-tema="scuro"] body:not(.vista-tabellone) #landing .gs-legenda i.l0{border-color:var(--line)}

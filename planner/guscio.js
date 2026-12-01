@@ -136,7 +136,7 @@ function applica(m) {
   cambiati = [];
   for (const p of m.parti || []) aggiornaParte(p);
   accendi(cambiati); cambiati = null;
-  if (m.prefs) for (const [k, v] of Object.entries(m.prefs)) try { localStorage.setItem(k, v); } catch (e) { }
+  if (m.prefs) { for (const [k, v] of Object.entries(m.prefs)) try { localStorage.setItem(k, v); } catch (e) { } dispatchEvent(new Event('preferenze')); }
   if (m.fuoco) { const el = trova(m.fuoco); if (el) { el.focus(); if (m.fuoco.seleziona && el.select) el.select(); } }
   if (m.scorri) { const el = trova(m.scorri); if (el) el.scrollIntoView({ block: m.scorri.blocco || 'start', inline: 'nearest' }); }
   if (m.scarica) scarica(m.scarica);
@@ -216,7 +216,8 @@ function accendi(els) {
   // un blocco intero nuovo (altra scheda, sezione che compare) è un cambio di pagina, non un valore cambiato
   if (vis.some(e => { const r = e.getBoundingClientRect(); return r.height > 96 || r.width * r.height > 90000; })) return;
   // grigio chiaro (2026-11-17, scelta del titolare): l'arancione resta per oggi e selezione
-  const luce = getComputedStyle(document.documentElement).getPropertyValue('--evidenza').trim() || '#e3e8ee';
+  // dal body: il tema scuro mette i suoi colori lì (2026-12-01)
+  const luce = getComputedStyle(document.body).getPropertyValue('--evidenza').trim() || '#e3e8ee';
   for (const e of vis) {
     // acceso per un attimo, poi sfuma fino al colore normale dell'elemento (ultimo fotogramma implicito)
     e.animate([{ backgroundColor: luce, boxShadow: '0 0 0 3px ' + luce, borderRadius: '4px', offset: 0 }, { backgroundColor: luce, boxShadow: '0 0 0 3px ' + luce, borderRadius: '4px', offset: 0.3, easing: 'ease-out' }], { duration: 1400 });

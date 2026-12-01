@@ -723,3 +723,54 @@ body.vista-tabellone > header.top, body.vista-tabellone > #main { display: none;
 #dlgAssist .as-arg label { min-height: 44px; }
 #dlgAssist .as-arg label > span { display: inline-grid; text-wrap: balance; }
 #dlgAssist .as-arg label > span::after { content: attr(data-t); font-weight: 600; height: 0; overflow: hidden; visibility: hidden; }
+
+/* ===== GENERATO da tools/tema-scuro.mjs: non modificare a mano ===== */
+html[data-tema="scuro"] body:not(.vista-tabellone) #dlgPersone .u-stato.attesa{background:color-mix(in srgb, var(--warn) 9%, var(--surface))}
+html[data-tema="scuro"] body:not(.vista-tabellone) #dlgPersone .u-stato.attesa{border-color:color-mix(in srgb, var(--warn) 35%, #333333)}
+html[data-tema="scuro"] body:not(.vista-tabellone) #landing .gs-legenda i.l0{border:1px solid #314253}
+html[data-tema="scuro"] body:not(.vista-tabellone) #landing .gs-sh .gs-fsotto.ci{color:var(--tape-testo)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .chat-giorno span{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .chat-b{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .chat-chi{color:var(--ink)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .chat-scrivi textarea{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .bmsg{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .bmsg-i{color:var(--ink)}
+html[data-tema="scuro"] body:not(.vista-tabellone) #landing .gs-msg:hover{color:var(--ink)}
+html[data-tema="scuro"] body:not(.vista-tabellone) .gs-chatdlg{background:var(--surface, var(--surface))}
+html[data-tema="scuro"] body:not(.vista-tabellone) #landing .gs-aggiorna:disabled{background:color-mix(in srgb, var(--navy) 7%, var(--surface))}
+html[data-tema="scuro"] body:not(.vista-tabellone) #landing .gs-aggiorna:disabled{color:var(--ink)}
+html[data-tema="scuro"] body:not(.vista-tabellone) #landing .gs-apri .gs-fazione{color:var(--ink)}
+html[data-tema="scuro"] body:not(.vista-tabellone) #landing .gs-totf .gs-f{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) #dlgPersone .p-ini{color:var(--ink)}
+html[data-tema="scuro"] body:not(.vista-tabellone) #dlgPersone .p-azioni .p-conta{color:var(--tape-testo)}
+html[data-tema="scuro"] body:not(.vista-tabellone) #dlgPersone .p-dasalvare{color:#eec39e}
+html[data-tema="scuro"] body:not(.vista-tabellone) #landing .lstr{color:var(--ink)}
+html[data-tema="scuro"] body:not(.vista-tabellone) #dlgPersone .p-avviso{border:1px solid color-mix(in srgb, var(--bad) 35%, #333333)}
+html[data-tema="scuro"] body:not(.vista-tabellone) #dlgPersone .p-avviso{background:color-mix(in srgb, var(--bad) 7%, var(--surface))}
+html[data-tema="scuro"] body:not(.vista-tabellone) .conto-btn.simula{background:#574819}
+html[data-tema="scuro"] body:not(.vista-tabellone) #landing .lside-chi{background:rgba(33,33,33,0.078)}
+html[data-tema="scuro"] body:not(.vista-tabellone) #landing .lside-chi .conto-ini{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) #landing .lside-chi .conto-ini{color:var(--ink)}
+html[data-tema="scuro"] body:not(.vista-tabellone) #landing .lges{background:rgba(33,33,33,0.122)}
+html[data-tema="scuro"] body:not(.vista-tabellone) #landing .lges:hover{background:rgba(33,33,33,0.188)}
+html[data-tema="scuro"] body:not(.vista-tabellone) #landing .lside .lstr:hover{background:rgba(33,33,33,0.09)}
+html[data-tema="scuro"] body:not(.vista-tabellone) #landing .lside .lstr[aria-expanded="true"]{background:rgba(33,33,33,0.141)}
+html[data-tema="scuro"] body:not(.vista-tabellone) #landing .sciolte .lgh h3{color:var(--ink)}
+html[data-tema="scuro"] body:not(.vista-tabellone) #landing .lsigla{color:var(--ink)}
+html[data-tema="scuro"] body:not(.vista-tabellone) #lavviso .la-a{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) #lavviso .la-a{color:var(--ink)}
+html[data-tema="scuro"] body:not(.vista-tabellone) #lavviso .la-a:hover{background:#59371a}
+html[data-tema="scuro"] body:not(.vista-tabellone) #lavviso .la-x:hover{background:rgba(33,33,33,0.12)}
+html[data-tema="scuro"] body:not(.vista-tabellone) #landing .lpresa:hover{color:var(--ink)}
+html[data-tema="scuro"] body:not(.vista-tabellone) #dlgPersone .dh h3{color:var(--ink)}
+html[data-tema="scuro"] body:not(.vista-tabellone) #lconf .dh h3{color:var(--ink)}
+html[data-tema="scuro"] body:not(.vista-tabellone) #dlgAssist .dh h3{color:var(--ink)}
+html[data-tema="scuro"] body:not(.vista-tabellone) #landing .lgrow button[data-restore]{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) #landing .lgrow button[data-restore]{color:var(--ink)}
+html[data-tema="scuro"] body:not(.vista-tabellone) #landing .lgrow button.del{background:var(--surface)}
+html[data-tema="scuro"] body:not(.vista-tabellone) #landing .lgrow button.del{border-color:color-mix(in srgb, var(--bad) 45%, #333333)}
+html[data-tema="scuro"] body:not(.vista-tabellone) #landing .lgrow button.del:hover{background:color-mix(in srgb, var(--bad) 8%, var(--surface))}
+html[data-tema="scuro"] body:not(.vista-tabellone) #menuConto .mc-sim{background:#574819}
+html[data-tema="scuro"] body:not(.vista-tabellone) #menuConto .mc-ora{color:#eed39f}
+html[data-tema="scuro"] body:not(.vista-tabellone) #landing .lges.on{background:rgba(33,33,33,0.188)}
+/* ===== FINE GENERATO ===== */
