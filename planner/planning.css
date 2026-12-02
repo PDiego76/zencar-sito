@@ -1157,6 +1157,28 @@ dialog[open]::backdrop{animation:sfondo-in .2s ease-out}
 @media (hover:hover) and (pointer:fine){.loglist .ltarga:hover{border-color:var(--tape-chiaro)}}
 .loglist .ltesto{overflow-wrap:anywhere;color:var(--ink)}
 @media (max-width:640px){.loglist li{grid-template-columns:44px minmax(0,1fr) auto}.loglist .ltesto{grid-column:2 / -1}}
+/* Impostazioni → «Carrozzeria» (2026-12-02): anagrafica in lettura, matita per modificare, ricerca dell'indirizzo.
+   Lettura e modifica usano la stessa griglia a 4 colonne: etichetta sopra, campi che riempiono la loro cella */
+.sedehead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sedemat{display:inline-flex;align-items:center;gap:6px;flex:none}
+.sedep{gap:8px}
+.sedesub{margin:14px 0 2px;padding-top:12px;border-top:1px solid var(--grid);font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.sedep > .sedesub:first-of-type,.sedeana > .sedesub:first-child{margin-top:4px;padding-top:0;border-top:0}
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 14px}
+.sfld{display:flex;flex-direction:column;gap:5px;min-width:0}
+.sfld.c1{grid-column:span 1}.sfld.c2{grid-column:span 2}.sfld.c3{grid-column:span 3}.sfld.c4{grid-column:span 4}
+.sfl{font-size:13px;color:var(--muted)}
+.sfld input{box-sizing:border-box;width:100%;height:40px;padding:0 10px;border:1px solid var(--hair);border-radius:var(--rc);background:var(--surface);color:var(--ink);font:inherit;font-size:15px}
+.sfld input:focus{border-color:var(--tape-chiaro)}
+.sfld input.maiusc{text-transform:uppercase}
+.sval{min-height:22px;font-size:15px;color:var(--ink);overflow-wrap:anywhere}
+.scerca{display:flex;gap:10px}
+.scerca input{flex:1;min-width:0}
+.scerca .btn{flex:none;height:40px}
+.sederis{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:6px}
+.sederis .btn{width:100%;justify-content:flex-start;text-align:left;white-space:normal;height:auto;min-height:36px;padding:6px 12px}
+.sedeazioni{gap:10px;justify-content:flex-end;margin-top:8px}
+@media (max-width:640px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.sfld.c3,.sfld.c4{grid-column:1 / -1}.sfld.c2{grid-column:span 2}}
 .spanel .days label{height:40px;padding:0 14px;font-size:15px;font-weight:600}
 .srow{display:flex;align-items:center;gap:14px;min-height:48px;border-bottom:1px solid var(--grid)}
 .srow:last-child{border-bottom:0}

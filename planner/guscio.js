@@ -84,6 +84,8 @@ const barra = (() => { const b = document.createElement('div'); b.id = 'avanzame
 async function richiesta(eventi) {
   // l'ultima azione porta i campi cambiati dall'utente; le precedenti solo il proprio campo,
   // l'unico che il loro gestore legge: richieste leggere anche quando le azioni partono a gruppi
+  // passare a un'altra sezione o scheda (pulsanti dentro un nav o un elenco di schede) è un cambio di pagina: niente evidenza
+  const navigazione = eventi.some(ev => ev._el && ev._el.closest && ev._el.closest('nav, [role="tablist"]'));
   eventi.forEach((ev, i) => {
     if (!('_radice' in ev)) return;
     const r = ev._radice && document.querySelector('body > [data-k="' + CSS.escape(ev._radice) + '"]');
@@ -111,7 +113,7 @@ async function richiesta(eventi) {
     if (d.tasti) C.tasti = d.tasti;
     if (d.ogni) OGNI = d.ogni; // il server può chiedere aggiornamenti più frequenti (schermo a parete)
     // un errore qui è della pagina, non della connessione: si chiede di nuovo tutta la pagina (una volta)
-    try { applica(d); C.rifatta = false; }
+    try { applica(d, navigazione); C.rifatta = false; }
     catch (e) {
       console.error('[applica]', e); C.impronte = {};
       if (C.rifatta) mostraErrore('La pagina non si è aggiornata correttamente: ricaricala.');
@@ -126,7 +128,7 @@ async function richiesta(eventi) {
 
 /* ---------------- applicazione dei pezzi di pagina ---------------- */
 let ancoraggio = null; // un pulsante che deve restare fermo sotto il mouse durante il ridisegno
-function applica(m) {
+function applica(m, navigazione) {
   if (m.radice) {
     const h = document.documentElement;
     if (m.radice.style) h.setAttribute('style', m.radice.style); else h.removeAttribute('style');
@@ -135,7 +137,7 @@ function applica(m) {
   }
   cambiati = [];
   for (const p of m.parti || []) aggiornaParte(p);
-  accendi(cambiati); cambiati = null;
+  if (!navigazione) accendi(cambiati); cambiati = null;
   if (m.prefs) { for (const [k, v] of Object.entries(m.prefs)) try { localStorage.setItem(k, v); } catch (e) { } dispatchEvent(new Event('preferenze')); }
   if (m.fuoco) { const el = trova(m.fuoco); if (el) { el.focus(); if (m.fuoco.seleziona && el.select) el.select(); } }
   if (m.scorri) { const el = trova(m.scorri); if (el) el.scrollIntoView({ block: m.scorri.blocco || 'start', inline: 'nearest' }); }
