@@ -1127,6 +1127,25 @@ dialog[open]::backdrop{animation:sfondo-in .2s ease-out}
 .setnote{margin:0;font-size:14px;line-height:1.5;color:var(--muted);max-width:75ch;padding:12px 14px;border:1px solid var(--line);border-radius:var(--rc);background:var(--surface)}
 .spanel{background:var(--surface);border:1px solid var(--line);border-radius:var(--rb);padding:16px 18px;display:flex;flex-direction:column;gap:10px;max-width:760px}
 .spanel h4{margin:0;font-size:17px;display:flex;align-items:center}
+/* Log delle attività (Impostazioni → «Log», 2026-12-01): ricerca per targa, voci raggruppate per giorno; ora, chi, targa
+   (clic = solo le attività di quella targa) e frase. Solo variabili di colore: il tema scuro vale da sé. */
+.logp{max-width:980px}
+.logbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.logcerca{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:600}
+.logcerca input{height:36px;width:180px;padding:0 10px;font:inherit;font-size:15px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.logcerca input::placeholder{font-weight:400;letter-spacing:0;text-transform:none}
+.logwrap{max-height:62vh;overflow:auto;border-top:1px solid var(--line);margin:0 -18px -16px;padding:0 18px 12px}
+.logg{position:sticky;top:0;margin:0;padding:12px 0 6px;font-size:14px;color:var(--muted);background:var(--surface);z-index:1}
+.logg::first-letter{text-transform:uppercase}
+.loglist{list-style:none;margin:0;padding:0}
+.loglist li{display:grid;grid-template-columns:44px minmax(0,150px) 104px minmax(0,1fr);align-items:baseline;gap:4px 12px;padding:7px 0;border-bottom:1px solid var(--grid);font-size:14px}
+.loglist li:last-child{border-bottom:0}
+.loglist time{color:var(--muted);font-variant-numeric:tabular-nums}
+.loglist .lchi{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+.loglist .ltarga{justify-self:start;max-width:100%;min-height:26px;padding:0 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface-2);color:var(--ink);font:inherit;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.loglist .ltarga:hover{border-color:var(--tape-chiaro)}
+.loglist .ltesto{overflow-wrap:anywhere;color:var(--ink)}
+@media (max-width:640px){.loglist li{grid-template-columns:44px minmax(0,1fr) auto}.loglist .ltesto{grid-column:2 / -1}}
 .spanel .days label{height:40px;padding:0 14px;font-size:15px;font-weight:600}
 .srow{display:flex;align-items:center;gap:14px;min-height:48px;border-bottom:1px solid var(--grid)}
 .srow:last-child{border-bottom:0}
@@ -1770,6 +1789,8 @@ html[data-tema="scuro"] body:not(.vista-tabellone) .cap em.flex{filter:brightnes
 html[data-tema="scuro"] body:not(.vista-tabellone) .manuale{--bg:#0f1722;--carta:#172231;--ink:#e6ecf3;--ink2:#a9b6c6;--linea:#2c3b4f;--navy:#22395a;--navy-ink:#fff;--tape-fondo:#3a2614;--ok:#5cc98d;--ok-fondo:#15301f;--warn:#f2c04d;--warn-fondo:#33290f;--bad:#ff8a80;--bad-fondo:#3a1715}
 /* logo ZenCar: la scritta è quasi nera, sul fondo scuro diventa chiara */
 html[data-tema="scuro"] body:not(.vista-tabellone) svg [fill="#0B0D12"]{fill:var(--ink)}html[data-tema="scuro"] body:not(.vista-tabellone) svg [stroke="#0B0D12"]{stroke:var(--ink)}
+/* caselle di spunta: il segno è bianco (il blocco generato lo rendeva grigio scuro) */
+html[data-tema="scuro"] body:not(.vista-tabellone) input[type=checkbox]:not(.sw):checked::before{border-color:#fff}
 /* accesso: i campi non hanno un fondo proprio */
 html[data-tema="scuro"] body:not(.vista-tabellone) #landing .modulo input{background:var(--surface-2);color:var(--ink)}
 /* Gestore: mappa di calore con le stesse soglie, toni scuri leggibili con le scritte chiare */

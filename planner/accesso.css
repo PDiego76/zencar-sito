@@ -774,3 +774,8 @@ html[data-tema="scuro"] body:not(.vista-tabellone) #menuConto .mc-sim{background
 html[data-tema="scuro"] body:not(.vista-tabellone) #menuConto .mc-ora{color:#eed39f}
 html[data-tema="scuro"] body:not(.vista-tabellone) #landing .lges.on{background:rgba(33,33,33,0.188)}
 /* ===== FINE GENERATO ===== */
+/* Tema scuro, correzioni a mano (2026-12-01): la scritta «ZenCar» del logo (quasi nera) diventa bianca sul fondo scuro,
+   nella pagina delle carrozzerie e in quella di accesso; i quadratini blu restano. La regola sta qui e non solo in planning.css,
+   così vale anche se il browser ha ancora in memoria una versione vecchia dell’altro file. */
+html[data-tema="scuro"] body:not(.vista-tabellone) #landing svg [fill="#0B0D12"] { fill: #fff; }
+html[data-tema="scuro"] body:not(.vista-tabellone) #landing svg [stroke="#0B0D12"] { stroke: #fff; }
