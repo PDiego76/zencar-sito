@@ -7,7 +7,19 @@
   function temaApplica() {
     var t = temaScelto(), scuro = t === 'scuro' || (t === 'sistema' && !!temaQuery && temaQuery.matches);
     document.documentElement.setAttribute('data-tema', scuro ? 'scuro' : 'chiaro');
+    barra();
   }
+  // barra di stato del telefono dello stesso colore dell'intestazione (2026-12-02): bianca, blu scuro nel tema scuro,
+  // blu notte sul tabellone dell'officina
+  function barra() {
+    var m = document.querySelector('meta[name="theme-color"]'); if (!m) return;
+    var tab = document.body && document.body.classList.contains('vista-tabellone');
+    m.setAttribute('content', tab ? '#0d1a2a' : document.documentElement.getAttribute('data-tema') === 'scuro' ? '#16222f' : '#ffffff');
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    barra();
+    if (window.MutationObserver) new MutationObserver(barra).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  });
   temaApplica();
   if (temaQuery && temaQuery.addEventListener) temaQuery.addEventListener('change', temaApplica);
   window.addEventListener('storage', temaApplica); // un'altra scheda ha cambiato la scelta

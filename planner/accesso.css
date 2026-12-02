@@ -55,9 +55,9 @@ body.attesa { cursor: progress; }
 #landing .gs-agg small { display: block; font-size: 12px; color: var(--muted); }
 #landing .gs-pri, #landing .gs-sec { height: 36px; padding: 0 14px; border-radius: 6px; font: 600 13px var(--f, system-ui); cursor: pointer; white-space: nowrap; }
 #landing .gs-pri { border: 1px solid var(--navy); background: var(--navy); color: #fff; }
-#landing .gs-pri:hover { background: color-mix(in srgb, var(--navy) 86%, #fff); }
+@media (hover:hover) and (pointer:fine){#landing .gs-pri:hover{ background: color-mix(in srgb, var(--navy) 86%, #fff); }}
 #landing .gs-sec { border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-weight: 500; }
-#landing .gs-sec:hover { border-color: var(--grid-strong); }
+@media (hover:hover) and (pointer:fine){#landing .gs-sec:hover{ border-color: var(--grid-strong); }}
 #landing .gs-sec.del { color: var(--bad); }
 #landing .gs-pri:focus-visible, #landing .gs-sec:focus-visible, #landing .gs-ctl select:focus-visible { outline: 2px solid var(--tape-chiaro); outline-offset: 2px; }
 #landing .gs-sintesi { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: var(--muted); }
@@ -91,7 +91,7 @@ body.attesa { cursor: progress; }
 #landing .gs-r small { font-size: 12px; color: var(--muted); }
 #landing .gs-r small.rit { color: var(--bad); font-weight: 600; }
 #landing .gs-nome { padding: 0; border: 0; background: none; color: var(--ink); font: 700 15px var(--f, system-ui); text-align: left; cursor: pointer; min-height: 32px; overflow-wrap: break-word; min-width: 0; }
-#landing .gs-nome:hover { text-decoration: underline; text-decoration-color: var(--tape-chiaro); text-underline-offset: 3px; }
+@media (hover:hover) and (pointer:fine){#landing .gs-nome:hover{ text-decoration: underline; text-decoration-color: var(--tape-chiaro); text-underline-offset: 3px; }}
 #landing .gs-nome:focus-visible { outline: 2px solid var(--tape-chiaro); outline-offset: 2px; border-radius: 4px; }
 #landing .gs-c { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 46px; border-radius: 5px; font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--ink); line-height: 1.15; }
 #landing .gs-c small { font-size: 12px; font-weight: 700; white-space: nowrap; }
@@ -145,7 +145,7 @@ body.attesa { cursor: progress; }
 /* Messaggi tra il gestore e le carrozzerie (2026-11-03): conversazione stile chat (Gestore e Bacheca), riquadro in Bacheca,
    pulsante dei messaggi accanto al nome nel Gestore. La conversazione la prepara il server. */
 .chat { display: grid; gap: 10px; }
-.chat-elenco { display: flex; flex-direction: column-reverse; gap: 6px; max-height: min(52vh, 460px); overflow-y: auto; padding: 12px; border-radius: 10px; background: var(--chat-fondo); }
+.chat-elenco { display: flex; flex-direction: column-reverse; gap: 6px; max-height:min(52vh, 460px);max-height:min(52dvh, 460px); overflow-y: auto; padding: 12px; border-radius: 10px; background: var(--chat-fondo); }
 .chat-vuota { padding: 18px 14px; border-radius: 10px; background: var(--chat-fondo); color: var(--muted); font-size: 14px; }
 .chat-giorno { display: flex; justify-content: center; margin: 4px 0; }
 .chat-giorno span { padding: 2px 10px; border-radius: 999px; background: #fff; color: var(--muted); font-size: 12px; box-shadow: 0 1px 0 rgba(0,0,0,.06); }
@@ -166,7 +166,7 @@ body.attesa { cursor: progress; }
 .bmsg.nuovi { border-color: var(--tape-line); background: var(--tape-soft); }
 /* la busta apre i messaggi come il pulsante a destra, lontano sugli schermi larghi (2026-11-17) */
 .bmsg-i { display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--navy); cursor: pointer; }
-.bmsg-i:hover { border-color: var(--navy); background: var(--surface-2); }
+@media (hover:hover) and (pointer:fine){.bmsg-i:hover{ border-color: var(--navy); background: var(--surface-2); }}
 .bmsg.nuovi .bmsg-i { border-color: var(--tape-line); }
 .bmsg-t { flex: 1; display: grid; gap: 2px; min-width: 0; }
 .bmsg-t .muted { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -175,18 +175,18 @@ body.attesa { cursor: progress; }
 /* Gestore */
 #landing .gs-nr { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
 #landing .gs-msg { display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 32px; min-width: 36px; padding: 0 7px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font: 600 13px var(--f, system-ui); cursor: pointer; flex: none; }
-#landing .gs-msg:hover { border-color: var(--navy); color: var(--navy); }
+@media (hover:hover) and (pointer:fine){#landing .gs-msg:hover{ border-color: var(--navy); color: var(--navy); }}
 #landing .gs-msg b:empty { display: none; }
 #landing .gs-msg.nuovi { border-color: var(--tape-chiaro); background: var(--tape); color: #fff; }
 #landing .gs-msg:focus-visible, #landing .gs-scrivi:focus-visible { outline: 2px solid var(--tape-chiaro); outline-offset: 2px; }
 #landing .gs-sugg .gs-scrivi { display: inline-flex; margin-top: 6px; height: 32px; font-size: 13px; }
-.gs-chatdlg { width: min(640px, 94vw); max-height: 92vh; padding: 0; border: 0; border-radius: 12px; color: var(--ink); background: var(--surface, #fff); }
+.gs-chatdlg { width: min(640px, 94vw); max-height:92vh;max-height:92dvh; padding: 0; border: 0; border-radius: 12px; color: var(--ink); background: var(--surface, #fff); }
 .gs-chatdlg::backdrop { background: rgba(23, 43, 67, .45); }
 .gs-chat { display: grid; gap: 12px; padding: 16px 18px 18px; }
 .gs-chat header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .gs-chat h2 { margin: 0; font-size: 18px; }
 .gs-chat .x { width: 32px; height: 32px; border: 0; border-radius: 6px; background: none; font-size: 22px; color: var(--muted); cursor: pointer; }
-.gs-chat .x:hover { background: var(--surface-2); color: var(--ink); }
+@media (hover:hover) and (pointer:fine){.gs-chat .x:hover{ background: var(--surface-2); color: var(--ink); }}
 .gs-chat form { display: grid; gap: 10px; }
 .gs-chat .gs-azioni { display: flex; justify-content: flex-end; gap: 8px; }
 .gs-chat .gs-pri, .gs-chat .gs-sec { height: 36px; padding: 0 16px; border-radius: 6px; font: 600 13px var(--f, system-ui); cursor: pointer; }
@@ -207,7 +207,7 @@ body.attesa { cursor: progress; }
 /* Gestore: tasto «Aggiorna» ben visibile, con l'icona che gira mentre rilegge i dati */
 #landing .gs-aggiorna { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px 0 12px; border: 2px solid var(--navy); border-radius: 6px;
   background: color-mix(in srgb, var(--navy) 7%, #fff); color: var(--navy); font: 700 13px var(--f, system-ui); cursor: pointer; white-space: nowrap; }
-#landing .gs-aggiorna:hover { background: var(--navy); color: #fff; }
+@media (hover:hover) and (pointer:fine){#landing .gs-aggiorna:hover{ background: var(--navy); color: #fff; }}
 #landing .gs-aggiorna:focus-visible { outline: 2px solid var(--tape-chiaro); outline-offset: 2px; }
 #landing .gs-aggiorna:disabled { cursor: progress; background: color-mix(in srgb, var(--navy) 7%, #fff); color: var(--navy); }
 #landing .gs-aggiorna.in-corso svg { animation: gs-gira .7s linear infinite; }
@@ -225,7 +225,7 @@ body.attesa { cursor: progress; }
 /* Gestore: fatturato della settimana sotto la mappa (2026-11-04), allineato alle colonne delle settimane */
 /* la riga di intestazione è un pulsante: chiusa di base, la freccia ruota in su quando le righe sono aperte */
 #landing .gs-fh { display: flex; align-items: center; gap: 8px; margin-top: 10px; min-height: 36px; padding: 6px 10px; border: 1px solid var(--grid); border-radius: 6px; background: var(--surface-2); color: var(--ink); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
-#landing .gs-fh:hover { border-color: var(--navy); }
+@media (hover:hover) and (pointer:fine){#landing .gs-fh:hover{ border-color: var(--navy); }}
 #landing .gs-fh:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
 #landing .gs-fh .gs-fsotto { color: var(--muted); }
 #landing .gs-apri .gs-fazione { font-size: 13px; display: inline-flex; align-items: center; gap: 4px; margin-left: auto; font-weight: 700; color: var(--navy); white-space: nowrap; }
@@ -245,9 +245,9 @@ body.attesa { cursor: progress; }
 #landing .gs-head h1:focus { outline: none; } /* titolo raggiunto all'apertura del Gestore: punto di partenza per la tastiera, nessun bordo */
 /* finestra Persone e sedi (2026-11-05, proposta D): elenco delle persone a sinistra, scheda della persona scelta a destra */
 #dlgPersone { width: min(980px, 96vw); }
-#dlgPersone .db { gap: 12px; padding: 0; max-height: calc(90vh - 60px); overflow: hidden; display: grid; grid-template-rows: auto auto 1fr; }
+#dlgPersone .db { gap: 12px; padding: 0; max-height:calc(90vh - 60px);max-height:calc(90dvh - 60px); overflow: hidden; display: grid; grid-template-rows: auto auto 1fr; }
 #dlgPersone .db > .lok, #dlgPersone .db > .lerr { margin: 12px 18px 0; }
-#dlgPersone .p-due { display: grid; grid-template-columns: 320px minmax(0, 1fr); min-height: 0; height: min(560px, calc(90vh - 130px)); border-top: 1px solid var(--grid); }
+#dlgPersone .p-due { display: grid; grid-template-columns: 320px minmax(0, 1fr); min-height: 0; height:min(560px, calc(90vh - 130px));height:min(560px, calc(90dvh - 130px)); border-top: 1px solid var(--grid); }
 #dlgPersone .p-elenco { display: grid; grid-template-rows: auto 1fr; min-height: 0; background: var(--bg); border-right: 1px solid var(--grid); }
 #dlgPersone .p-cerca { display: flex; gap: 8px; padding: 12px; }
 #dlgPersone .p-cerca label { flex: 1; display: flex; }
@@ -258,7 +258,7 @@ body.attesa { cursor: progress; }
 #dlgPersone .p-lista { overflow-y: auto; padding-bottom: 8px; }
 #dlgPersone .p-voce { width: 100%; display: grid; gap: 2px; padding: 9px 14px 9px 11px; border: 0; border-left: 3px solid transparent; background: transparent; text-align: left; cursor: pointer; color: var(--ink); font-family: var(--f, system-ui); }
 #dlgPersone .p-voce[hidden] { display: none; }
-#dlgPersone .p-voce:hover { background: color-mix(in srgb, var(--surface) 70%, transparent); }
+@media (hover:hover) and (pointer:fine){#dlgPersone .p-voce:hover{ background: color-mix(in srgb, var(--surface) 70%, transparent); }}
 #dlgPersone .p-voce.on { background: var(--surface); border-left-color: var(--tape-chiaro); }
 #dlgPersone .p-voce:focus-visible { outline: 2px solid var(--tape-chiaro); outline-offset: -2px; }
 #dlgPersone .p-nome { font: 600 14px var(--f, system-ui); overflow-wrap: anywhere; }
@@ -300,14 +300,14 @@ body.attesa { cursor: progress; }
 #dlgPersone .p-sedi label { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; font-size: 14px; cursor: pointer; }
 #dlgPersone .p-sedi input { width: 18px; height: 18px; margin: 0; accent-color: var(--tape-chiaro); }
 @media (max-width: 700px) {
-  #dlgPersone .p-due { grid-template-columns: 1fr; grid-template-rows: 220px 1fr; height: calc(90vh - 120px); }
+  #dlgPersone .p-due { grid-template-columns: 1fr; grid-template-rows: 220px 1fr; height:calc(90vh - 120px);height:calc(90dvh - 120px); }
   #dlgPersone .p-elenco { border-right: 0; border-bottom: 1px solid var(--grid); }
   #dlgPersone .p-riga select { width: 140px; }
 }
 /* strumenti del gruppo di sedi sopra le schede (2026-11-05): stessa misura, bordo blu notte, icona */
 #landing .lbar .ltit { margin: 0; font: 700 16px var(--f, system-ui); color: var(--ink); }
 #landing .lstr { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 156px; height: 38px; padding: 0 16px; border: 1px solid var(--navy); border-radius: 6px; background: var(--surface); color: var(--navy); font: 600 13px var(--f, system-ui); cursor: pointer; }
-#landing .lstr:hover { background: color-mix(in srgb, var(--navy) 7%, var(--surface)); }
+@media (hover:hover) and (pointer:fine){#landing .lstr:hover{ background: color-mix(in srgb, var(--navy) 7%, var(--surface)); }}
 #landing .lstr:focus-visible { outline: 3px solid var(--tape-chiaro); outline-offset: 2px; }
 /* menu dell'account (2026-11-05): in alto a destra in ogni pagina; nel planner resta fermo con l'intestazione */
 #conto { position: absolute; top: 8px; right: 24px; z-index: 40; }
@@ -315,7 +315,7 @@ body.con-planner #conto { position: fixed; top: 14px; right: 30px; }
 body.con-planner .top { padding-right: 84px; }
 @media (max-width: 1500px) { body.con-planner .qbox { width: 170px; } }
 .conto-btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 10px 0 4px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: var(--ink); font: 500 13px var(--f, system-ui); cursor: pointer; box-shadow: 0 1px 3px rgba(21, 46, 73, .08); }
-.conto-btn:hover { border-color: var(--grid-strong); }
+@media (hover:hover) and (pointer:fine){.conto-btn:hover{ border-color: var(--grid-strong); }}
 .conto-btn:focus-visible { outline: 3px solid var(--tape-chiaro); outline-offset: 2px; }
 .conto-btn[aria-expanded="true"] { border-color: var(--navy); }
 .conto-ini { width: 32px; height: 32px; flex: none; border-radius: 50%; background: var(--navy); color: #fff; font: 700 14px/32px var(--f, system-ui); text-align: center; }
@@ -330,10 +330,11 @@ body.con-planner .conto-btn { padding: 0 3px; }
 #menuConto .mc-nasc { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 #menuConto .mc-chi div span { font-size: 12px; color: var(--muted); }
 #menuConto .mc-voce { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; border: 0; background: transparent; color: var(--ink); font: 500 14px var(--f, system-ui); text-align: left; cursor: pointer; }
-#menuConto .mc-voce:hover, #menuConto .mc-voce:focus { background: var(--bg); outline: none; }
+#menuConto .mc-voce:focus{ background: var(--bg); outline: none; }
+@media (hover:hover) and (pointer:fine){#menuConto .mc-voce:hover{ background: var(--bg); outline: none; }}
 #menuConto .mc-voce:focus-visible { box-shadow: inset 3px 0 0 var(--tape-chiaro); }
 .sedechip.fisso { cursor: default; }
-.sedechip.fisso:hover { background: var(--navy); }
+@media (hover:hover) and (pointer:fine){.sedechip.fisso:hover{ background: var(--navy); }}
 @media (max-width: 900px) {
   body.con-planner #conto { position: absolute; top: 14px; right: 16px; }
   body.con-planner .top { padding-right: 16px; }
@@ -430,7 +431,7 @@ body.vista-tabellone > header.top, body.vista-tabellone > #main { display: none;
 #landing.elenco { display: block; padding: 0; }
 #landing.elenco #conto { display: none; }
 #landing .lpag { display: flex; flex-wrap: wrap; min-height: 100%; }
-#landing .lside { flex: 0 0 300px; box-sizing: border-box; position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: 26px; padding: 32px 24px; background: var(--navy); color: #fff; }
+#landing .lside { flex: 0 0 300px; box-sizing: border-box; position: sticky; top: 0; height:100vh;height:100dvh; overflow-y: auto; display: flex; flex-direction: column; gap: 26px; padding: 32px 24px; background: var(--navy); color: #fff; }
 #landing .lside-tit h1 { margin: 0; font: 700 22px/1.2 var(--f, system-ui); color: #fff; }
 #landing .lside-tit p { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #d9dde1; }
 #landing .lside-chi { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 12px; background: #ffffff14; }
@@ -441,18 +442,18 @@ body.vista-tabellone > header.top, body.vista-tabellone > #main { display: none;
 #landing .lside-nav { display: grid; gap: 4px; }
 /* il Gestore in evidenza (proposta F, 2026-11-11): riquadro bianco con icona, titolo, spiegazione e freccia arancione */
 #landing .lges { display: grid; grid-template-columns: 18px 1fr 16px; align-items: center; gap: 12px; width: 100%; height: 48px; margin-bottom: 4px; padding: 0 12px; border: 0; border-radius: 10px; background: #ffffff1f; color: #fff; text-align: left; cursor: pointer; }
-#landing .lges:hover { background: #ffffff30; }
+@media (hover:hover) and (pointer:fine){#landing .lges:hover{ background: #ffffff30; }}
 #landing .lges:focus-visible { outline: 3px solid var(--tape-chiaro); outline-offset: 3px; }
 #landing .lges b { font: 700 16px var(--f, system-ui); }
 #landing .lges-f { color: #F0A060; }
 #landing .lside .lstr { justify-content: flex-start; gap: 12px; width: 100%; min-width: 0; height: 44px; padding: 0 12px; border: 0; border-radius: 7px; background: transparent; color: #fff; font: 500 15px var(--f, system-ui); text-align: left; }
-#landing .lside .lstr:hover { background: #ffffff17; }
+@media (hover:hover) and (pointer:fine){#landing .lside .lstr:hover{ background: #ffffff17; }}
 #landing .lside .lstr[aria-expanded="true"] { background: #ffffff24; }
 #landing .lmain { flex: 999 1 560px; min-width: 0; max-width: 1240px; box-sizing: border-box; padding: 36px 40px 56px; display: grid; gap: 18px; align-content: start; container-type: inline-size; }
 #landing .lmain .lbar .ltit { font-size: 22px; }
 #landing .lconta { font-size: 13px; font-weight: 400; color: var(--muted); }
 #landing .lnuovo { height: 38px; padding: 0 16px; border: 1px solid var(--navy); border-radius: 7px; background: var(--surface); color: var(--navy); font: 600 13px var(--f, system-ui); cursor: pointer; }
-#landing .lnuovo:hover { background: color-mix(in srgb, var(--navy) 7%, var(--surface)); }
+@media (hover:hover) and (pointer:fine){#landing .lnuovo:hover{ background: color-mix(in srgb, var(--navy) 7%, var(--surface)); }}
 #landing .lnuovo:focus-visible, #landing .lmaniglia:focus-visible, #landing .lgh button:focus-visible { outline: 3px solid var(--tape-chiaro); outline-offset: 2px; }
 #landing .lnasc { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
 /* un gruppo è una zona grigio-azzurra (niente bordo: le schede bianche ci stanno dentro) */
@@ -465,11 +466,11 @@ body.vista-tabellone > header.top, body.vista-tabellone > #main { display: none;
 #landing .sciolte .lgh h3 { padding: 6px 13px; border: 1px solid var(--navy); background: none; color: var(--navy); }
 #landing .lgaz { margin-left: auto; display: flex; gap: 6px; }
 #landing .lgh button:not(.lmaniglia) { height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); font: 500 13px var(--f, system-ui); cursor: pointer; }
-#landing .lgh button:not(.lmaniglia):hover { border-color: var(--grid-strong); }
+@media (hover:hover) and (pointer:fine){#landing .lgh button:not(.lmaniglia):hover{ border-color: var(--grid-strong); }}
 #landing .lgh button.del { color: var(--bad); }
 #landing .lgh button.pri { background: var(--navy); border-color: var(--navy); color: #fff; }
 #landing .lmaniglia { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 7px; background: transparent; color: var(--muted); cursor: grab; }
-#landing .lmaniglia:hover { background: var(--surface); color: var(--ink); }
+@media (hover:hover) and (pointer:fine){#landing .lmaniglia:hover{ background: var(--surface); color: var(--ink); }}
 #landing .lgh.editing input { flex: 1 1 220px; max-width: 360px; height: 36px; box-sizing: border-box; border: 1px solid var(--tape-chiaro); border-radius: 6px; padding: 0 10px; background: var(--surface); color: var(--ink); font: 600 15px var(--f, system-ui); }
 #landing .lgh.editing input:focus { outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--tape-chiaro) 22%, transparent); }
 /* quattro schede per riga (2026-11-11), meno quando lo spazio non basta */
@@ -499,7 +500,7 @@ body.vista-tabellone > header.top, body.vista-tabellone > #main { display: none;
 #landing .lcerca svg { position: absolute; left: 12px; color: var(--muted); pointer-events: none; }
 #landing .lcerca input { width: 260px; max-width: 100%; height: 38px; box-sizing: border-box; padding: 0 12px 0 36px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--ink); font: 500 14px var(--f, system-ui); }
 #landing .lcerca input::placeholder { color: var(--muted); font-weight: 400; opacity: 1; }
-#landing .lcerca input:hover { border-color: var(--grid-strong); }
+@media (hover:hover) and (pointer:fine){#landing .lcerca input:hover{ border-color: var(--grid-strong); }}
 #landing .lcerca input:focus { outline: none; border-color: var(--tape-chiaro); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tape-chiaro) 22%, transparent); }
 #landing .lnessuna { margin: 0; }
 #landing .lmenu .lmtit { margin: 0; padding: 6px 12px 4px; font: 600 12px var(--f, system-ui); color: var(--muted); }
@@ -513,14 +514,14 @@ body.vista-tabellone > header.top, body.vista-tabellone > #main { display: none;
 #landing .lcerca input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; width: 16px; height: 16px; margin: 0 -2px 0 6px; background: var(--muted); cursor: pointer;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center / 16px no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center / 16px no-repeat; }
-#landing .lcerca input::-webkit-search-cancel-button:hover { background: var(--ink); }
+@media (hover:hover) and (pointer:fine){#landing .lcerca input::-webkit-search-cancel-button:hover{ background: var(--ink); }}
 /* 2. passando sopra una scheda: un'ombra leggera; l'arancione resta il segno dell'ultima usata */
 #landing .lpag .lcardi { transition: box-shadow .16s, border-color .16s; }
-#landing .lpag .lcardi:hover { border-color: var(--grid-strong); box-shadow: 0 4px 14px #172b4314; }
-#landing .lpag .lcardi.last:hover { border-color: var(--tape-chiaro); }
+@media (hover:hover) and (pointer:fine){#landing .lpag .lcardi:hover{ border-color: var(--grid-strong); box-shadow: 0 4px 14px #172b4314; }}
+@media (hover:hover) and (pointer:fine){#landing .lpag .lcardi.last:hover{ border-color: var(--tape-chiaro); }}
 /* 3. il pulsante che conferma è arancione, come nel resto dell'app */
 #landing .lgh button.pri, #landing .lact button.pri { background: var(--tape); border-color: var(--tape); color: #fff; }
-#landing .lgh button.pri:hover, #landing .lact button.pri:hover { border-color: var(--tape); filter: brightness(.92); }
+@media (hover:hover) and (pointer:fine){#landing .lgh button.pri:hover,#landing .lact button.pri:hover{ border-color: var(--tape); filter: brightness(.92); }}
 /* 4. l'esempio nel nome del gruppo non sembra già scritto */
 #landing .lgh.editing input::placeholder { color: var(--muted); font-weight: 400; opacity: 1; }
 /* 5. un nome di gruppo lungo resta un'etichetta: si accorcia con i puntini, intero al passaggio del mouse */
@@ -552,15 +553,15 @@ body.vista-tabellone > header.top, body.vista-tabellone > #main { display: none;
   #landing .lmain { padding: 20px 16px 40px; }
 }
 /* avviso «Annulla» dopo uno spostamento (2026-11-12): fuori dalla pagina, uguale all'avviso del planner */
-#lavviso { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 20001; display: flex; align-items: center; gap: 12px; max-width: calc(100vw - 24px); box-sizing: border-box; padding: 10px 10px 10px 16px; border-radius: 10px; background: var(--navy); color: #f4f6f8; font: 500 14px var(--f, system-ui, sans-serif); box-shadow: 0 8px 26px rgba(0,0,0,.25); }
+#lavviso { position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 20001; display: flex; align-items: center; gap: 12px; max-width: calc(100vw - 24px); box-sizing: border-box; padding: 10px 10px 10px 16px; border-radius: 10px; background: var(--navy); color: #f4f6f8; font: 500 14px var(--f, system-ui, sans-serif); box-shadow: 0 8px 26px rgba(0,0,0,.25); }
 #lavviso[hidden], #lavviso .la-a[hidden] { display: none; }
 #lavviso { transition: opacity .24s cubic-bezier(.16,1,.3,1), transform .24s cubic-bezier(.16,1,.3,1); }
 @starting-style { #lavviso:not([hidden]) { opacity: 0; transform: translate(-50%, 10px); } }
 #lavviso .la-t { min-width: 0; }
 #lavviso .la-a { height: 32px; padding: 0 14px; border: 0; border-radius: 6px; background: #fff; color: var(--navy); font: 700 14px var(--f, system-ui, sans-serif); cursor: pointer; }
-#lavviso .la-a:hover { background: #ffe9d6; }
+@media (hover:hover) and (pointer:fine){#lavviso .la-a:hover{ background: #ffe9d6; }}
 #lavviso .la-x { width: 32px; height: 32px; flex: none; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 6px; background: transparent; color: #cfd6dd; cursor: pointer; }
-#lavviso .la-x:hover { background: rgba(255,255,255,.12); color: #fff; }
+@media (hover:hover) and (pointer:fine){#lavviso .la-x:hover{ background: rgba(255,255,255,.12); color: #fff; }}
 #lavviso button:focus-visible { outline: 2px solid #ffb877; outline-offset: 2px; }
 #lannuncio { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
 @media (prefers-reduced-motion: reduce) {
@@ -605,7 +606,7 @@ body.vista-tabellone > header.top, body.vista-tabellone > #main { display: none;
 #landing .lpag .lcardi .lopen { flex: 1; min-width: 0; padding-left: 12px !important; }
 #landing .lpresa { width: 30px; flex: none; display: flex; align-items: center; justify-content: center; border-right: 1px solid var(--line); border-radius: 10px 0 0 10px; color: var(--muted); cursor: grab; transition: background-color .16s, color .16s; }
 #landing .lpresa svg { width: 18px; height: 18px; }
-#landing .lpresa:hover { background: var(--surface-2); color: var(--navy); }
+@media (hover:hover) and (pointer:fine){#landing .lpresa:hover{ background: var(--surface-2); color: var(--navy); }}
 #landing .lcardi.presa .lpresa { cursor: grabbing; }
 /* con poche carrozzerie la pagina è corta: le righe (colonna in cima e contenuto) non si allungano a riempire lo schermo */
 #landing .lpag { align-content: flex-start; }
@@ -629,14 +630,14 @@ body.vista-tabellone > header.top, body.vista-tabellone > #main { display: none;
 #landing .lgrow span { font-size: 15px; font-weight: 600; color: var(--ink); min-width: 0; overflow-wrap: anywhere; }
 #landing .lgrow button { height: 38px; padding: 0 16px; border-radius: 7px; font: 600 14px var(--f, system-ui); }
 #landing .lgrow button[data-restore] { background: #fff; border-color: var(--navy); color: var(--navy); }
-#landing .lgrow button[data-restore]:hover { background: var(--surface-2); }
+@media (hover:hover) and (pointer:fine){#landing .lgrow button[data-restore]:hover{ background: var(--surface-2); }}
 #landing .lgrow button.del { background: #fff; border-color: color-mix(in srgb, var(--bad) 45%, #fff); }
-#landing .lgrow button.del:hover { background: color-mix(in srgb, var(--bad) 8%, #fff); border-color: var(--bad); }
+@media (hover:hover) and (pointer:fine){#landing .lgrow button.del:hover{ background: color-mix(in srgb, var(--bad) 8%, #fff); border-color: var(--bad); }}
 #landing .lgrow button:focus-visible { outline: 2px solid var(--tape-chiaro); outline-offset: 2px; }
 @media (max-width: 640px) { #landing .lgrow span { flex: 1 0 100%; } #landing .lgrow button { flex: 1 0 100%; height: 44px; } }
 /* Assistenza (2026-11-17): prima il manuale, poi il messaggio all'assistenza */
 #dlgAssist { width: min(620px, 96vw); }
-#dlgAssist .db { display: grid; gap: 18px; padding: 18px 22px; max-height: calc(90vh - 130px); overflow-y: auto; }
+#dlgAssist .db { display: grid; gap: 18px; padding: 18px 22px; max-height:calc(90vh - 130px);max-height:calc(90dvh - 130px); overflow-y: auto; }
 #dlgAssist h4 { margin: 0; font: 700 15px var(--f); color: var(--ink); }
 #dlgAssist p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink); }
 #dlgAssist .as-man { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 14px 16px; border-radius: 8px; background: var(--surface-2); }
@@ -657,15 +658,15 @@ body.vista-tabellone > header.top, body.vista-tabellone > #main { display: none;
 #dlgAssist .lnote { margin: 0; color: var(--muted); font-size: 13px; }
 #dlgAssist .lerr { margin: 0; padding: 8px 12px; border-radius: 8px; background: color-mix(in srgb, var(--bad) 10%, transparent); color: var(--bad); font-size: 14px; }
 #dlgAssist .as-fatto { display: grid; gap: 6px; padding: 8px 0; }
-@media (max-width: 640px) { #dlgAssist .db { max-height: calc(90vh - 190px); padding: 16px; } #dlgAssist .df { flex-direction: column-reverse; } #dlgAssist .df .btn { width: 100%; min-height: 44px; } }
+@media (max-width: 640px) { #dlgAssist .db { max-height:calc(90vh - 190px);max-height:calc(90dvh - 190px); padding: 16px; } #dlgAssist .df { flex-direction: column-reverse; } #dlgAssist .df .btn { width: 100%; min-height: 44px; } }
 /* Coerenza delle pagine (2026-11-17): pulsanti come nel planner. Principale arancione, secondario bianco con filo
    sottile; «+ Nuovo gruppo» e «Aggiorna» diventano secondari, la legenda del Gestore va in fondo */
 #landing .gs-pri,.gs-chat .gs-pri{border-color:var(--tape-chiaro);background:var(--tape);color:#fff}
-#landing .gs-pri:hover,.gs-chat .gs-pri:hover{background:var(--tape);filter:brightness(.92)}
+@media (hover:hover) and (pointer:fine){#landing .gs-pri:hover,.gs-chat .gs-pri:hover{background:var(--tape);filter:brightness(.92)}}
 #landing .lnuovo{height:36px;border:1px solid var(--line);color:var(--ink)}
-#landing .lnuovo:hover{background:var(--surface);border-color:var(--grid-strong)}
+@media (hover:hover) and (pointer:fine){#landing .lnuovo:hover{background:var(--surface);border-color:var(--grid-strong)}}
 #landing .gs-aggiorna{border:1px solid var(--line);background:var(--surface);color:var(--ink)}
-#landing .gs-aggiorna:hover{background:var(--surface);color:var(--ink);border-color:var(--grid-strong)}
+@media (hover:hover) and (pointer:fine){#landing .gs-aggiorna:hover{background:var(--surface);color:var(--ink);border-color:var(--grid-strong)}}
 #landing .gestore > .gs-legenda{margin-top:4px}
 /* Gestore (2026-11-17): i numeri in riquadri come in Vetture */
 #landing .gs-sintesi{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;color:var(--ink)}
@@ -678,7 +679,8 @@ body.vista-tabellone > header.top, body.vista-tabellone > #main { display: none;
 #menuConto .mc-sim { background: #FFF6DA; border-top: 0; border-bottom: 1px solid #E9B90C; padding: 10px 6px 8px; }
 #menuConto .mc-simtxt { margin: 0; padding: 0 10px 6px; font-size: 13px; line-height: 1.4; color: var(--ink); }
 #menuConto .mc-torna { font-weight: 700; background: var(--surface); border: 1px solid #E9B90C; border-radius: 7px; margin: 0 4px 6px; width: calc(100% - 8px); }
-#menuConto .mc-torna:hover, #menuConto .mc-torna:focus { background: var(--surface); border-color: #8A5A00; }
+#menuConto .mc-torna:focus{ background: var(--surface); border-color: #8A5A00; }
+@media (hover:hover) and (pointer:fine){#menuConto .mc-torna:hover{ background: var(--surface); border-color: #8A5A00; }}
 #menuConto .mc-ruolo.on { font-weight: 700; }
 #menuConto .mc-ora { margin-left: auto; font-size: 12px; font-weight: 600; color: #8A5A00; }
 /* Assistenza simmetrica (2026-11-18): argomenti in tre colonne uguali, carrozzeria e telefono affiancati e larghi uguali,
@@ -714,7 +716,7 @@ body.vista-tabellone > header.top, body.vista-tabellone > #main { display: none;
 #landing .llogo { display: flex; justify-content: center; margin: 0 0 22px; }
 #landing .llogo svg { display: block; height: 44px; width: auto; }
 #landing .modulo .btn.pri { background: var(--navy); border-color: var(--navy); color: #fff; }
-#landing .modulo .btn.pri:hover { background: #24405f; border-color: #24405f; }
+@media (hover:hover) and (pointer:fine){#landing .modulo .btn.pri:hover{ background: #24405f; border-color: #24405f; }}
 #landing .modulo input:focus { border-color: #4C5BFF; box-shadow: 0 0 0 2px #4C5BFF; }
 #landing .modulo input:focus-visible { outline: none !important; }
 #landing .modulo .btn.pri:focus-visible { outline: 3px solid #4C5BFF !important; outline-offset: 3px; }
@@ -743,7 +745,7 @@ html[data-tema="scuro"] body:not(.vista-tabellone) .chat-chi{color:var(--ink)}
 html[data-tema="scuro"] body:not(.vista-tabellone) .chat-scrivi textarea{background:var(--surface)}
 html[data-tema="scuro"] body:not(.vista-tabellone) .bmsg{background:var(--surface)}
 html[data-tema="scuro"] body:not(.vista-tabellone) .bmsg-i{color:var(--ink)}
-html[data-tema="scuro"] body:not(.vista-tabellone) #landing .gs-msg:hover{color:var(--ink)}
+@media (hover:hover) and (pointer:fine){html[data-tema="scuro"] body:not(.vista-tabellone) #landing .gs-msg:hover{color:var(--ink)}}
 html[data-tema="scuro"] body:not(.vista-tabellone) .gs-chatdlg{background:var(--surface, var(--surface))}
 html[data-tema="scuro"] body:not(.vista-tabellone) #landing .gs-aggiorna:disabled{background:color-mix(in srgb, var(--navy) 7%, var(--surface))}
 html[data-tema="scuro"] body:not(.vista-tabellone) #landing .gs-aggiorna:disabled{color:var(--ink)}
@@ -760,16 +762,16 @@ html[data-tema="scuro"] body:not(.vista-tabellone) #landing .lside-chi{backgroun
 html[data-tema="scuro"] body:not(.vista-tabellone) #landing .lside-chi .conto-ini{background:var(--surface)}
 html[data-tema="scuro"] body:not(.vista-tabellone) #landing .lside-chi .conto-ini{color:var(--ink)}
 html[data-tema="scuro"] body:not(.vista-tabellone) #landing .lges{background:rgba(33,33,33,0.122)}
-html[data-tema="scuro"] body:not(.vista-tabellone) #landing .lges:hover{background:rgba(33,33,33,0.188)}
-html[data-tema="scuro"] body:not(.vista-tabellone) #landing .lside .lstr:hover{background:rgba(33,33,33,0.09)}
+@media (hover:hover) and (pointer:fine){html[data-tema="scuro"] body:not(.vista-tabellone) #landing .lges:hover{background:rgba(33,33,33,0.188)}}
+@media (hover:hover) and (pointer:fine){html[data-tema="scuro"] body:not(.vista-tabellone) #landing .lside .lstr:hover{background:rgba(33,33,33,0.09)}}
 html[data-tema="scuro"] body:not(.vista-tabellone) #landing .lside .lstr[aria-expanded="true"]{background:rgba(33,33,33,0.141)}
 html[data-tema="scuro"] body:not(.vista-tabellone) #landing .sciolte .lgh h3{color:var(--ink)}
 html[data-tema="scuro"] body:not(.vista-tabellone) #landing .lsigla{color:var(--ink)}
 html[data-tema="scuro"] body:not(.vista-tabellone) #lavviso .la-a{background:var(--surface)}
 html[data-tema="scuro"] body:not(.vista-tabellone) #lavviso .la-a{color:var(--ink)}
-html[data-tema="scuro"] body:not(.vista-tabellone) #lavviso .la-a:hover{background:#59371a}
-html[data-tema="scuro"] body:not(.vista-tabellone) #lavviso .la-x:hover{background:rgba(33,33,33,0.12)}
-html[data-tema="scuro"] body:not(.vista-tabellone) #landing .lpresa:hover{color:var(--ink)}
+@media (hover:hover) and (pointer:fine){html[data-tema="scuro"] body:not(.vista-tabellone) #lavviso .la-a:hover{background:#59371a}}
+@media (hover:hover) and (pointer:fine){html[data-tema="scuro"] body:not(.vista-tabellone) #lavviso .la-x:hover{background:rgba(33,33,33,0.12)}}
+@media (hover:hover) and (pointer:fine){html[data-tema="scuro"] body:not(.vista-tabellone) #landing .lpresa:hover{color:var(--ink)}}
 html[data-tema="scuro"] body:not(.vista-tabellone) #dlgPersone .dh h3{color:var(--ink)}
 html[data-tema="scuro"] body:not(.vista-tabellone) #lconf .dh h3{color:var(--ink)}
 html[data-tema="scuro"] body:not(.vista-tabellone) #dlgAssist .dh h3{color:var(--ink)}
@@ -777,7 +779,7 @@ html[data-tema="scuro"] body:not(.vista-tabellone) #landing .lgrow button[data-r
 html[data-tema="scuro"] body:not(.vista-tabellone) #landing .lgrow button[data-restore]{color:var(--ink)}
 html[data-tema="scuro"] body:not(.vista-tabellone) #landing .lgrow button.del{background:var(--surface)}
 html[data-tema="scuro"] body:not(.vista-tabellone) #landing .lgrow button.del{border-color:color-mix(in srgb, var(--bad) 45%, #333333)}
-html[data-tema="scuro"] body:not(.vista-tabellone) #landing .lgrow button.del:hover{background:color-mix(in srgb, var(--bad) 8%, var(--surface))}
+@media (hover:hover) and (pointer:fine){html[data-tema="scuro"] body:not(.vista-tabellone) #landing .lgrow button.del:hover{background:color-mix(in srgb, var(--bad) 8%, var(--surface))}}
 html[data-tema="scuro"] body:not(.vista-tabellone) #menuConto .mc-sim{background:#574819}
 html[data-tema="scuro"] body:not(.vista-tabellone) #menuConto .mc-ora{color:#eed39f}
 html[data-tema="scuro"] body:not(.vista-tabellone) #landing .lges.on{background:rgba(33,33,33,0.188)}
