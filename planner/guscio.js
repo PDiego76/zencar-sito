@@ -220,7 +220,7 @@ function accendi(els) {
   const luce = getComputedStyle(document.body).getPropertyValue('--evidenza').trim() || '#e3e8ee';
   for (const e of vis) {
     // acceso per un attimo, poi sfuma fino al colore normale dell'elemento (ultimo fotogramma implicito)
-    e.animate([{ backgroundColor: luce, boxShadow: '0 0 0 3px ' + luce, borderRadius: '4px', offset: 0 }, { backgroundColor: luce, boxShadow: '0 0 0 3px ' + luce, borderRadius: '4px', offset: 0.3, easing: 'ease-out' }], { duration: 1400 });
+    e.animate([{ backgroundColor: luce, boxShadow: '0 0 0 3px ' + luce, borderRadius: '4px', offset: 0 }, { backgroundColor: luce, boxShadow: '0 0 0 3px ' + luce, borderRadius: '4px', offset: 0.3, easing: 'ease-out' }], { duration: 700 });
   }
 }
 const ascoltati = new WeakSet(); // niente attributi aggiunti: la firma degli elementi deve restare uguale a quella del server

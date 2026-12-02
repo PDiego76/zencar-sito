@@ -39,7 +39,7 @@ body.attesa { cursor: progress; }
 #avanzamento.on { opacity: 1; }
 /* l'animazione gira solo mentre la barra è visibile, e sposta senza ricalcolare la pagina (transform) */
 #avanzamento::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 35%; background: var(--tape-chiaro); transform: translateX(-100%); }
-#avanzamento.on::before { animation: avanza 1.1s ease-in-out infinite; }
+#avanzamento.on::before { animation: avanza 1.1s linear infinite; }
 @keyframes avanza { from { transform: translateX(-100%); } to { transform: translateX(286%); } }
 
 /* Gestore (2026-11-02): mappa di calore delle carrozzerie, gruppi con il totale e i suggerimenti; la pagina la prepara
@@ -229,7 +229,7 @@ body.attesa { cursor: progress; }
 #landing .gs-fh:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
 #landing .gs-fh .gs-fsotto { color: var(--muted); }
 #landing .gs-apri .gs-fazione { font-size: 13px; display: inline-flex; align-items: center; gap: 4px; margin-left: auto; font-weight: 700; color: var(--navy); white-space: nowrap; }
-#landing .gs-freccia { transition: transform .15s; }
+#landing .gs-freccia { transition: transform .15s cubic-bezier(.23, 1, .32, 1); }
 #landing .gs-fx { display: contents; }
 #landing .gs-gruppo:not(.apri-fatt) .gs-fx { display: none; }
 #landing .gs-apri[aria-expanded="true"] .gs-mostra, #landing .gs-apri[aria-expanded="false"] .gs-nascondi { display: none; }
@@ -554,7 +554,8 @@ body.vista-tabellone > header.top, body.vista-tabellone > #main { display: none;
 /* avviso «Annulla» dopo uno spostamento (2026-11-12): fuori dalla pagina, uguale all'avviso del planner */
 #lavviso { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 20001; display: flex; align-items: center; gap: 12px; max-width: calc(100vw - 24px); box-sizing: border-box; padding: 10px 10px 10px 16px; border-radius: 10px; background: var(--navy); color: #f4f6f8; font: 500 14px var(--f, system-ui, sans-serif); box-shadow: 0 8px 26px rgba(0,0,0,.25); }
 #lavviso[hidden], #lavviso .la-a[hidden] { display: none; }
-#lavviso:not([hidden]) { animation: entra-toast .24s cubic-bezier(.16,1,.3,1); }
+#lavviso { transition: opacity .24s cubic-bezier(.16,1,.3,1), transform .24s cubic-bezier(.16,1,.3,1); }
+@starting-style { #lavviso:not([hidden]) { opacity: 0; transform: translate(-50%, 10px); } }
 #lavviso .la-t { min-width: 0; }
 #lavviso .la-a { height: 32px; padding: 0 14px; border: 0; border-radius: 6px; background: #fff; color: var(--navy); font: 700 14px var(--f, system-ui, sans-serif); cursor: pointer; }
 #lavviso .la-a:hover { background: #ffe9d6; }
@@ -562,7 +563,14 @@ body.vista-tabellone > header.top, body.vista-tabellone > #main { display: none;
 #lavviso .la-x:hover { background: rgba(255,255,255,.12); color: #fff; }
 #lavviso button:focus-visible { outline: 2px solid #ffb877; outline-offset: 2px; }
 #lannuncio { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
-@media (prefers-reduced-motion: reduce) { #landing .lgruppo { transition: none; } #lavviso:not([hidden]) { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  #landing .lgruppo { transition: none; }
+  #lavviso { transition: opacity .2s ease; }
+  #avanzamento.on::before { width: 100%; transform: none; animation: pulsa 1.6s ease-in-out infinite; }
+  #landing .gs-aggiorna.in-corso svg { animation-duration: 3s; }
+  #landing .gs-freccia { transition: none; }
+}
+@keyframes pulsa { 50% { opacity: .35; } }
 /* una scheda in modifica è più alta: le altre della stessa riga restano alte 76px */
 #landing .lmain .lgrid { align-items: start; grid-auto-rows: auto; }
 #landing .lmain .lgrid > .lcardi, #landing .lmain .lgrid > .ladd { height: auto; }
