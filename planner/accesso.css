@@ -210,7 +210,7 @@ body.attesa { cursor: progress; }
 #landing .gs-aggiorna:hover { background: var(--navy); color: #fff; }
 #landing .gs-aggiorna:focus-visible { outline: 2px solid var(--tape-chiaro); outline-offset: 2px; }
 #landing .gs-aggiorna:disabled { cursor: progress; background: color-mix(in srgb, var(--navy) 7%, #fff); color: var(--navy); }
-#landing .gs-aggiorna.in-corso svg { animation: gs-gira .9s linear infinite; }
+#landing .gs-aggiorna.in-corso svg { animation: gs-gira .7s linear infinite; }
 @keyframes gs-gira { to { transform: rotate(360deg); } }
 
 /* Gestore: celle selezionabili (frecce tra le celle) e riquadro con le ore */

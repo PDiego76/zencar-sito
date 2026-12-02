@@ -319,10 +319,19 @@ document.addEventListener('pointermove', ev => {
     const g = tr.s.cloneNode(true); g.removeAttribute('data-k');
     if (tr.s.matches('.pcard')) { g.className = 'pghost'; const t = tr.s.querySelector('.plate'); g.innerHTML = t ? t.outerHTML : ''; }
     else { g.classList.add('ghost'); g.style.width = tr.s.offsetWidth + 'px'; }
+    // la sagoma si sposta con transform (niente ricalcolo della pagina a ogni movimento); la vettura del calendario resta inclinata
+    g.style.left = '0px'; g.style.top = '0px'; tr.inclina = g.classList.contains('ghost') ? ' rotate(-2deg)' : '';
     document.body.appendChild(g); tr.sagoma = g; tr.s.style.opacity = '.45'; document.body.classList.add('dragmode');
+    scorriVicinoAlBordo(tr);
   }
-  tr.sagoma.style.left = ev.clientX + 10 + 'px'; tr.sagoma.style.top = ev.clientY + 6 + 'px';
-  const t = document.elementFromPoint(ev.clientX, ev.clientY), c = t && t.closest('[data-day], [data-pday]');
+  tr.sagoma.style.transform = 'translate(' + (ev.clientX + 10) + 'px,' + (ev.clientY + 6) + 'px)' + tr.inclina;
+  tr.px = ev.clientX; tr.py = ev.clientY;
+  bersaglio(ev.clientX, ev.clientY);
+  ev.preventDefault();
+});
+/** Il giorno sotto il puntatore diventa la destinazione (contorno tratteggiato; in Parcheggio, anteprima della fine stimata). */
+function bersaglio(x, y) {
+  const t = document.elementFromPoint(x, y), c = t && t.closest('[data-day], [data-pday]');
   if (c !== tr.sopra) {
     evidenzia(tr.sopra, false); ripristinaPv(tr.sopra); tr.sopra = c; evidenzia(c, true);
     // parcheggio: la fine stimata per quel giorno la calcola il server
@@ -338,12 +347,21 @@ document.addEventListener('pointermove', ev => {
       }, 150); aggiornaAttesa();
     }
   }
-  if (ev.clientY < 100) scrollBy(0, -14); else if (ev.clientY > innerHeight - 100) scrollBy(0, 14);
-  ev.preventDefault();
-});
+}
+/** Vicino al bordo alto o basso la pagina scorre da sola finché il puntatore resta lì, più veloce più è vicino al bordo
+ *  (prima scorreva solo muovendo il mouse). Dopo ogni scatto la destinazione si ricalcola: sotto il puntatore c'è un altro giorno. */
+function scorriVicinoAlBordo(mio) {
+  const BORDO = 100;
+  mio.giro = requestAnimationFrame(function passo() {
+    if (tr !== mio) return;
+    const y = mio.py, v = y < BORDO ? -(4 + 16 * (BORDO - Math.max(0, y)) / BORDO) : y > innerHeight - BORDO ? 4 + 16 * (Math.min(innerHeight, y) - innerHeight + BORDO) / BORDO : 0;
+    if (v) { const prima = scrollY; scrollBy(0, Math.round(v)); if (scrollY !== prima) bersaglio(mio.px, mio.py); }
+    mio.giro = requestAnimationFrame(passo);
+  });
+}
 function fineTrascinamento(ev, annulla) {
   if (!tr) return;
-  const t = tr; tr = null; clearTimeout(attesaPv); attesaPv = 0; aggiornaAttesa();
+  const t = tr; tr = null; cancelAnimationFrame(t.giro); clearTimeout(attesaPv); attesaPv = 0; aggiornaAttesa();
   if (t.sagoma) t.sagoma.remove(); t.s.style.opacity = ''; evidenzia(t.sopra, false); ripristinaPv(t.sopra); document.body.classList.remove('dragmode');
   if (!t.on) return;
   mangiaClic = true; setTimeout(() => { mangiaClic = false; }, 0);
@@ -470,19 +488,23 @@ document.addEventListener('drop', ev => {
   if (tip.showPopover) tip.setAttribute('popover', 'manual');
   document.body.appendChild(tip);
   const sopra = () => { if (!tip.showPopover) return; try { if (tip.matches(':popover-open')) tip.hidePopover(); tip.showPopover(); } catch (e) { } };
-  let cur = null;
+  let cur = null, nascostoAlle = -1e9;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const show = el => {
     cur = el; const t = el.dataset.tipT;
     tip.innerHTML = (t ? '<b>' + esc(t) + '</b>' : '') + esc(el.dataset.tip);
+    // passando da un'icona «i» alla vicina il fumetto compare subito, senza dissolvenza (era visibile fino a un attimo fa)
+    const subito = tip.classList.contains('on') || performance.now() - nascostoAlle < 300;
+    tip.style.transition = subito ? 'none' : '';
     sopra(); tip.className = ''; tip.style.left = '0px'; tip.style.top = '0px';
     const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, cx = r.left + r.width / 2;
     const left = Math.max(8, Math.min(cx - w / 2, innerWidth - w - 8)), giu = r.bottom + 10 + h < innerHeight - 8 || r.top - 10 - h < 8;
     tip.style.left = left + 'px'; tip.style.top = (giu ? r.bottom + 10 : r.top - 10 - h) + 'px';
     tip.style.setProperty('--ax', Math.max(14, Math.min(w - 14, cx - left)) + 'px');
     tip.className = (giu ? 'down' : 'up') + ' on'; tip.removeAttribute('aria-hidden');
+    if (subito) { void tip.offsetWidth; tip.style.transition = ''; }
   };
-  const hide = () => { cur = null; tip.className = ''; tip.setAttribute('aria-hidden', 'true'); };
+  const hide = () => { if (tip.classList.contains('on')) nascostoAlle = performance.now(); cur = null; tip.className = ''; tip.setAttribute('aria-hidden', 'true'); };
   document.addEventListener('mouseover', e => { const el = e.target.closest && e.target.closest('.info'); if (el && el !== cur) show(el); else if (!el && cur) hide(); });
   // anche da tastiera: arrivando su un comando descritto da un'icona «i» (aria-describedby) la spiegazione compare
   const descritta = el => { const d = el && el.getAttribute && el.getAttribute('aria-describedby'), i = d && document.getElementById(d); return i && i.classList.contains('info') ? i : null; };
