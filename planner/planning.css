@@ -1172,10 +1172,10 @@ dialog[open]::backdrop{animation:sfondo-in .2s ease-out}
 .sfld input:focus{border-color:var(--tape-chiaro)}
 .sfld input.maiusc{text-transform:uppercase}
 .sval{min-height:22px;font-size:15px;color:var(--ink);overflow-wrap:anywhere}
-.scercabtn{justify-content:flex-end}
-.scercabtn .btn{width:100%;height:40px}
-.sederis{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:6px}
-.sederis .btn{width:100%;justify-content:flex-start;text-align:left;white-space:normal;height:auto;min-height:36px;padding:6px 12px}
+/* CAP condiviso da più comuni: si sceglie il proprio */
+.sedescelte{display:grid;gap:6px;margin-top:2px}
+.sedescelte p{margin:0}
+.sedechips{display:flex;flex-wrap:wrap;gap:6px;max-height:156px;overflow:auto}
 .sedeazioni{gap:10px;justify-content:flex-end;margin-top:8px}
 @media (max-width:640px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.sfld.c3,.sfld.c4{grid-column:1 / -1}.sfld.c2{grid-column:span 2}}
 .spanel .days label{height:40px;padding:0 14px;font-size:15px;font-weight:600}
