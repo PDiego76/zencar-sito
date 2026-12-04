@@ -331,6 +331,7 @@ body.con-planner .conto-btn { padding: 0 3px; }
 #menuConto .mc-chi div span { font-size: 12px; color: var(--muted); }
 #menuConto .mc-voce { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; border: 0; background: transparent; color: var(--ink); font: 500 14px var(--f, system-ui); text-align: left; cursor: pointer; }
 #menuConto .mc-voce:focus{ background: var(--bg); outline: none; }
+#menuConto .mc-ver { margin: 0; padding: 8px 16px 10px; border-top: 1px solid var(--grid); font-size: 12px; color: var(--muted); }
 @media (hover:hover) and (pointer:fine){#menuConto .mc-voce:hover{ background: var(--bg); outline: none; }}
 #menuConto .mc-voce:focus-visible { box-shadow: inset 3px 0 0 var(--tape-chiaro); }
 .sedechip.fisso { cursor: default; }
