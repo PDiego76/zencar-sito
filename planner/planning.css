@@ -1512,11 +1512,12 @@ input[type=checkbox].sw:focus-visible{outline:2px solid var(--tape-chiaro);outli
 .vtc{position:absolute;top:18px;width:12px;height:12px;transform:rotate(45deg);background:var(--navy);border:2px solid var(--surface)}
 .vtc.late{background:var(--bad)}
 .vtnote{margin:10px 4px 0}
-/* Vetture › Linea del tempo (2026-12-04, chiesto dal titolare): caratteri 1px più piccoli, mai sotto i 12px (stato, scritta
-   sotto la barra e giorno della settimana sono già a 12); la vista Presenze degli operai (.otime) resta com'è */
-.vtime:not(.otime) .vtl .vtx,.vtime:not(.otime) .vtl .vtm{font-size:12px}
+/* Vetture › Linea del tempo (2026-12-04, chiesto dal titolare in due passi): targa 13px (va bene così); modello e cliente,
+   scritta sotto la barra e giorni in testa più piccoli, a 11px eccezione voluta dal titolare al minimo di 12px; lo stato resta
+   a 12px. La vista Presenze degli operai (.otime) resta com'è */
 .vtime:not(.otime) .vtl .plate{font-size:13px}
-.vtime:not(.otime) .vtd b,.vtime:not(.otime) .vth .vtl b{font-size:13px}
+.vtime:not(.otime) .vtl .vtx,.vtime:not(.otime) .vtl .vtm,.vtime:not(.otime) .vtt,.vtime:not(.otime) .vtd small{font-size:11px}
+.vtime:not(.otime) .vtd b,.vtime:not(.otime) .vth .vtl b{font-size:12px}
 @media (max-width:640px){.vtime{min-width:880px}.vth,.vtr{grid-template-columns:150px minmax(0,1fr)}.vtl{padding:10px}.vtl .vtm,.vtl .vtsep{display:none}.vtr .vtl > span:first-child{flex-wrap:wrap;row-gap:4px}}
 /* Operai (2026-11-17): viste «Riepilogo» (proposta A) e «Presenze» (proposta C), scelte in Impostazioni → Aspetto */
 .ophead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.ophead h2{margin:0}
