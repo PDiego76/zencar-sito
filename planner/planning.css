@@ -582,11 +582,14 @@ input[type=checkbox]{vertical-align:middle}
 .vwrap{overflow-x:auto;background:var(--surface);border-radius:var(--rb);padding:6px 10px}
 .vtab{width:100%;border-collapse:collapse;font-size:13px}
 .vtab th{font:600 12px var(--f);color:var(--muted);text-align:left;border-bottom:1px solid var(--hair);white-space:nowrap}
-.vtab td{border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:middle}
+.vtab td{border-bottom:1px solid var(--line);vertical-align:middle;overflow-wrap:break-word}
 .vtab tbody tr{cursor:pointer;background:#fff}
 
 .vtab tbody tr.focus{box-shadow:inset 3px 0 0 var(--tape-chiaro)}
-.vtab td.ell{max-width:170px;overflow:hidden;text-overflow:ellipsis}
+/* modello e cliente vanno a capo se serve (2026-12-04, chiesto dal titolare: prima si tagliavano con «…»); targa, numeri,
+   importi e stato restano su una riga; lo spazio interno della cella tiene il testo lontano dai bordi */
+.vtab td.ell{min-width:110px;max-width:220px}
+.vtab td.num,.vtab .plate,.vtab .status,.vtab .tag,.vtab td:has(> .ptrack),.vtab td:has(> .rcdot){white-space:nowrap}
 .vtab td.num{font-variant-numeric:tabular-nums}
 .vtab .ptrack{width:110px;display:inline-flex;vertical-align:middle;margin-right:6px}
 .vtab .status{padding:3px 8px}
